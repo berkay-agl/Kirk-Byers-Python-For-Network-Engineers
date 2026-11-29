@@ -56,3 +56,75 @@ Arama çubuğu üzerinden (örneğin `netmiko` araması yapılarak) ilgili libra
 > * **License & Requires** → PyPI proje sayfasında paketin açık kaynak lisans türünü (örneğin `MIT`), geliştiricisini ve desteklediği Python sürüm aralığını (`>=3.10, <4.0`) gösteren teknik bilgi alanı.
 
 ---
+
+## 3. Library'lerin Kod İçerisinde Kullanımı (`import`)
+
+Environment'ımıza kurulu olan veya Python içinde built-in bulunan bir library'yi kodumuzda kullanmak için genellikle iki temel `import` yapısından birini kullanırız (`import foo` veya `from foo import bar`):
+
+```python
+import re
+```
+
+### 3.1 `import` Çalıştırıldığında Arka Planda Neler Olur?
+
+`import re` ifadesi çalıştırıldığında Python interpreter'ı adım adım şu süreci izler:
+
+1. **Library'yi Arama ve Bulma:** Python öncelikle `re` library'sinin built-in olarak doğrudan kendi içine gömülü olup olmadığına bakar; değilse **`sys.path`** adı verilen path listesini kullanarak ilgili dizinleri tarar ve library dosyasını bulur.
+
+2. **Dosya Konumunu Doğrulama (`__file__`):** Bulunan library'nin disk üzerindeki tam yolu `.__file__` attribute'ü üzerinden görüntülenebilir. Örneğin Kirk kendi ortamında Python 3.11 altında `/usr/local/lib/python3.11/re/__init__.py` yolunda yer alırken, kendi sistemimizde Python 3.13 altında `/usr/lib/python3.13/re/__init__.py` konumunda yer alır.
+
+3. **Dosya İçeriğini Satır Satır Yükleme:** Python, tespit ettiği `__init__.py` dosyasını en üst satırdan en alt satıra doğru okuyarak içeriğini yüklemeye ve çalıştırmaya başlar. *(Not: Eğer ilgili library daha önce zaten import edilmişse burada ek nüanslar devreye girer.)*
+
+Kirk'in ortamındaki `pdbr` debugger çıktısı:
+
+```text
+(Pdbr) re.__file__
+'/usr/local/lib/python3.11/re/__init__.py'
+```
+
+Kendi sistemimizdeki (`Python 3.13`) `IPython` incelemesi:
+
+```python
+In [1]: import re
+
+In [2]: re.__file__
+Out[2]: '/usr/lib/python3.13/re/__init__.py'
+```
+
+### 3.2 Recursive Import Çözümlemesi ve Circular Imports
+
+Python `re/__init__.py` dosyasını yukarıdan aşağıya doğru çalıştırırken, bu dosyanın kendi içerisinde de başka `import` ifadeleriyle karşılaşır.
+
+`re/__init__.py` içerisindeki import satırları:
+
+```python
+import enum
+from . import _compiler, _parser
+import functools
+import _sre
+```
+
+Python `import enum` satırına geldiğinde `re/__init__.py` yüklemesini duraklatıp `enum.py` dosyasını bulur ve onu da satır satır yüklemeye başlar. `enum.py` içerisindeki alt import'lar da aynı şekilde çözümlenir:
+
+```python
+import sys
+import builtins as bltns
+from functools import partial
+from types import MappingProxyType, DynamicClassAttribute
+```
+
+* **Dependencies Zincirinin Yüklenmesi:** Bir library kendi içinde başka modüllere (`enum`, `_compiler`, `_parser`, `functools`, `_sre` vb.), o modüller de kendi alt modüllerine (`sys`, `builtins`, `types`, `operator` vb.) bağımlı olduğu için Python tüm bu dependency'leri **recursive** yani özyinelemeli olarak yükler.
+
+* **Circular Imports Yönetimi:** İki modülün birbirini karşılıklı olarak import etmesi durumunda - buna **circular imports** deniliyor - sonsuz döngüye girmemek için Python'ın dahili çözümleme mekanizmaları mevcuttur.
+
+### 3.3 `import re` Sürecinin Temel Çıkarımları 
+
+1. `import re` komutu Python'ın `re` library'sini bulmasını ve içeriğini en üstten en alta kadar satır satır yüklemesini tetikler.
+2. Bu sürecin bir parçası olarak `re` library'sinin ihtiyaç duyduğu tüm alt library'ler ve onların da dependency'leri recursive olarak yüklenir.
+3. Library'ler genel olarak kodumuzda tekrar tekrar kullanabileceğimiz bileşenler tanımlar: **classes**, **functions** ve **constants**.
+
+> * `.__file__` → Import edilen bir modülün veya paketin disk üzerinde hangi `.py` (veya `__init__.py`) dosyasından yüklendiğini gösteren özel attribute.
+> * **recursive import resolution** → Import edilen bir dosyanın içindeki tüm alt `import` ifadelerinin ve onların dependency'lerinin derinlemesine takip edilerek sırayla belleğe yüklenmesi süreci.
+> * **circular imports** → İki veya daha fazla modülün birbirini doğrudan ya da dolaylı olarak karşılıklı import etmesi durumu.
+ 
+--
