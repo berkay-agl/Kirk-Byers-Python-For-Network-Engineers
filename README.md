@@ -36,7 +36,7 @@ Bu depodaki içerikler, İngilizce bilmeyen veya teknik detayları Türkçe olar
 Kurs 10 haftalık bir süreci kapsıyor. Tamamlanan haftaların üzerine tıklayarak ilgili dersin Türkçe notlarına ve kodlarına ulaşabileceksiniz:
 
 - [X] [**Hafta 1: Neden Python?, REPL, ve Strings**](/1-Hafta/)
-  - Python'un özellikleri, Yorumlayıcı Shell, Standart Input/Output, `dir` ve `help` komutları.
+  - Python'un özellikleri, Interpreter Shell, Standart Input/Output, `dir` ve `help` komutları.
 - [X] [**Hafta 2: Sayılar, Booleans, Dosyalar, Listeler ve Tuple'lar**](/2-Hafta/)
   - Mutable ve Immutable object mantığı.
 - [x] [**Hafta 3: Koşullu İfadeler, Döngüler ve List Comprehensions**](/3-Hafta/)
@@ -44,15 +44,15 @@ Kurs 10 haftalık bir süreci kapsıyor. Tamamlanan haftaların üzerine tıklay
 - [x] [**Hafta 4: Kümeler (Sets), Dictionaries ve Exceptions**](/4-Hafta/)
   - Veri yapıları arasında geçişler, dict kullanımları ve `try/except` blokları.
 - [x] [**Hafta 5: Regular Expressions - RegEx**](/5-Hafta/)
-  - Özel karakterler, Capture Groups, Anchors ve `re` kütüphanesi.
+  - Special karakterler, Capture Groups, Anchors ve `re` library'si.
 - [X] [**Hafta 6: Fonksiyonlar**](/6-Hafta/)
   - Fonksiyon tanımlama ve Lambda ifadeleri.
 - [X] [**Hafta 7: Bölüm 1 Classes and Objects**](/7-Hafta/)
-  - Nesne Yönelimli Programlamaya (OOP) giriş, `__init__` metodu, Attributes ve Metotlar.
+  - Object-Oriented Programming'e (OOP) giriş, `__init__` method'u, Attributes ve Methods.
 - [X] [**Hafta 8:  Bölüm 2 Classes and Objects**](/8-Hafta/)
-  - Data Class'lar, Kalıtım (Inheritance) ve Kompozisyon.
+  - Data Class'lar, Inheritance ve Composition.
 - [ ] [**Hafta 9: Libraries, Virtual Environments ve pip**](/9-Hafta/)
-  - `sys.path`, paket yönetimi (`pip`) ve izole Python ortamları yaratma.
+  - `sys.path`, paket yönetimi (`pip`) ve izole Python environments yaratma.
 - [ ] **Hafta 10: Modules and Packages**
   - `__name__` variable'ı, `main()` fonksiyonu ve kendi Python paketlerimizi oluşturma.
 
