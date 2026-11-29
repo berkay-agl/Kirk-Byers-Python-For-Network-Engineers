@@ -128,3 +128,85 @@ from types import MappingProxyType, DynamicClassAttribute
 > * **circular imports** → İki veya daha fazla modülün birbirini doğrudan ya da dolaylı olarak karşılıklı import etmesi durumu.
  
 ---
+
+### 3.4 Library Import Yöntemleri ve Namespace Yönetimi
+
+Bir library'yi programımıza dahil ederken kullandığımız `import` syntax'ı, o library içerisindeki fonksiyonların, class'ların ve constant'ların programımızdaki **namespace**'e hangi isimlerle getirileceğini belirler.
+
+#### 1. Doğrudan Library Adıyla Import (`import re`)
+
+`import re` kullanıldığında, `re` library'si içerisindeki tüm bileşenler programımıza `re.` **prefix**'i yani ön ekle gelir:
+
+```python
+In [1]: import re
+
+In [2]: re.search
+Out[2]: <function re.search(pattern, string, flags=0)>
+
+In [3]: re.findall
+Out[3]: <function re.findall(pattern, string, flags=0)>
+
+In [4]: re.MULTILINE
+Out[4]: re.MULTILINE
+```
+
+* **Prefix Zorunluluğu:** `search`, `findall` fonksiyonlarına veya `MULTILINE` constant'ına erişmek için mutlaka başına `re.` koymamız gerekir (`re.search`, `re.findall`, `re.MULTILINE`).
+
+#### 2. `from ... import ...` Syntax'ı ile Doğrudan İsim Aktarımı
+
+Alternatif olarak `from <library> import <object>` syntax'ını kullanarak belirli bileşenleri doğrudan kendi isimleriyle programımıza dahil edebiliriz:
+
+```python
+In [5]: from re import search, findall, MULTILINE
+
+In [6]: search
+Out[6]: <function re.search(pattern, string, flags=0)>
+
+In [7]: findall
+Out[7]: <function re.findall(pattern, string, flags=0)>
+
+In [8]: MULTILINE
+Out[8]: re.MULTILINE
+```
+
+* **Prefix Olmadan Doğrudan Kullanım:** Bu yöntemde isimlerin başına `re.` eklenmez; `search`, `findall` ve `MULTILINE` doğrudan belirtildikleri isimlerle program içinde kullanılır.
+
+* **Arka Plandaki İşleyiş Değişmez:** `from re import search, findall, MULTILINE` yazıldığında Python yine `re` library'sini bulur ve `re/__init__.py` dosyasını tüm alt import'larıyla birlikte **en üstten en alta kadar satır satır (ve recursive olarak) işler**. Yani bu syntax yalnızca programımıza getirilen isimlendirme biçimini değiştirir, arka plandaki dosya yükleme sürecini değiştirmez veya kısaltmaz.
+
+#### 3. Aliasing (`as`) ile İsim Değiştirme
+
+Mevcut programımızda isim çakışması varsa veya farklı bir prefix/isim kullanmak istiyorsak `as` anahtar kelimesiyle **alias** yani takma ad tanımlayabiliriz:
+
+```python
+In [9]: import re as ornek_re
+
+In [10]: ornek_re.search
+Out[10]: <function re.search(pattern, string, flags=0)>
+
+In [11]: from re import search as ornek_re_search
+
+In [12]: ornek_re_search
+Out[12]: <function re.search(pattern, string, flags=0)>
+```
+
+* **Library veya Tekil Bileşen Yeniden Adlandırma:** Hem tüm library'nin prefix'i (`import re as ornek_re` → `ornek_re.search`) hem de tek bir fonksiyonun/bileşenin adı (`from re import search as ornek_re_search`) program içerisinde istediğimiz isme dönüştürülebilir.
+
+#### 4. Wildcard Import (`from re import *`) — Kaçınılması Gereken Pratik
+
+`from re import *` syntax'ı, `re` library'si içerisinde tanımlanmış olan tüm isimleri (`search`, `findall`, `MULTILINE`, `IGNORECASE` vb.) başında `re.` prefix'i olmadan doğrudan mevcut programın **namespace**'ine aktarır *(hangi isimlerin aktarılacağı konusunda `__all__` gibi ek nüanslar da bulunur)*.
+
+```python
+In [13]: from re import *
+```
+
+Kirk, bu yöntemin **neredeyse hiçbir zaman kullanılmaması** gerektiğini iki temel teknik nedene dayandırır:
+
+* **İsim Ezilmesi:** Library içerisinden kontrolsüzce gelen onlarca ismin, mevcut programımızda kendi tanımladığımız değişken veya fonksiyon isimlerinin üzerine yazıp onları ezme riski vardır.
+  
+* **Kaynak Takibinin İmkansızlaşması:** Kod içerisinde `search` gibi bir fonksiyon kullanıldığında bunun nereden import edildiğini aramak neredeyse imkansız hale gelir; dosya içinde `search` kelimesi aratıldığında import satırında yalnızca `*` görüneceği için ilgili fonksiyonun, class'ın veya constant'ın hangi library'den geldiğini bulmak son derece zorlaşır.
+
+> * **namespace** → Program içerisinde tanımlanan veya import edilen değişken, fonksiyon, class ve constant isimlerinin tutulduğu kapsam alanı.
+> * **aliasing (`as`)** → İsim çakışmalarını önlemek veya okunabilirliği artırmak için import edilen library ya da bileşenlere program içinde geçici alias verme yöntemi.
+> * **wildcard import (`from x import *`)** → Bir modüldeki tüm isimleri prefix olmadan doğrudan mevcut namespace'e döken, isim çakışmalarına ve kaynak belirsizliğine yol açtığı için kaçınılması gereken import biçimi.
+
+---
