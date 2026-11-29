@@ -127,4 +127,4 @@ from types import MappingProxyType, DynamicClassAttribute
 > * **recursive import resolution** → Import edilen bir dosyanın içindeki tüm alt `import` ifadelerinin ve onların dependency'lerinin derinlemesine takip edilerek sırayla belleğe yüklenmesi süreci.
 > * **circular imports** → İki veya daha fazla modülün birbirini doğrudan ya da dolaylı olarak karşılıklı import etmesi durumu.
  
---
+---
