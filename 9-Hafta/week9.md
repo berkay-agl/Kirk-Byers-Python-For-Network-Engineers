@@ -1,7 +1,7 @@
 # Lesson 9 Hakkında
 
-**Lesson 9**'da, Python'da **library**'lerin nasıl bulunduğu, **PIP** kullanılarak nasıl kurulduğu, kod içerisinde nasıl kullanıldığı, 
-Python'ın library'leri nerede arayacağını nasıl bildiği (`sys.path`, `$PYTHONPATH`) ve Python environment'ların **virtual environment**'lar ile nasıl yönetildiği ele alınmaktadır.
+**Lesson 9**'da, Python'da **library**'lerin nasıl bulunduğu, **PIP** kullanılarak nasıl kurulduğu, kod içerisinde nasıl kullanıldığı,
+Python'ın library'leri nerede arayacağını nasıl bildiği (`sys.path`, `$PYTHONPATH`) ve Python environment'larının **virtual environment**'lar ile nasıl yönetildiği ele alınmaktadır.
 
 ## 1. Giriş: Table of Contents
 
@@ -29,10 +29,8 @@ Python'da library'ler ile çalışırken cevaplamamız gereken 5 temel soru ve k
 
 İhtiyacımız olan library'lere ulaşabileceğimiz üç temel kaynak bulunur:
 
-* **Python Built-in Library'ler:** Python kurulumuyla birlikte standart olarak gelen library'lerdir. Tam listesine resmi dokümantasyondaki https://docs.python.org/3/library/index.html adresinden ulaşılabilir. Örnekler: `re`, `getpass`.
-
-* **PyPI (Python Package Index) Üzerinden Kurulan Library'ler:** Üçüncü parti paketlerin barındırıldığı merkezi depo olan **PyPI** üzerinden `pip install` komutu ile indirilen library'lerdir. `pip install` çalıştırıldığında PyPI ile iletişime geçilir, ilgili library indirilir, kurulur ve o library'nin ihtiyaç duyduğu tüm **dependencies*' da otomatik olarak kurulur. Örnekler: `rich`, `pdbr`.
-
+* **Python Built-in Library'ler:** Python kurulumuyla birlikte standart olarak gelen library'lerdir. Tam listesine resmi dokümantasyondaki [https://docs.python.org/3/library/index.html](https://docs.python.org/3/library/index.html) adresinden ulaşılabilir. Örnekler: `re`, `getpass`.
+* **PyPI (Python Package Index) Üzerinden Kurulan Library'ler:** Üçüncü parti paketlerin barındırıldığı merkezi depo olan **PyPI** üzerinden `pip install` komutu ile indirilen library'lerdir. `pip install` çalıştırıldığında PyPI ile iletişime geçilir, ilgili library indirilir, kurulur ve o library'nin ihtiyaç duyduğu tüm **dependencies**'ı da otomatik olarak kurulur. Örnekler: `rich`, `pdbr`.
 * **Bizim veya Ekibimizin Geliştirdiği Library'ler:** Kendi yazdığımız ya da takım arkadaşlarımızın oluşturduğu özel library'lerdir. Bu tür library'ler genellikle **Git** (GitHub / GitLab) veya benzeri bir **VCS - Version Control System** üzerinde yönetilir ve saklanır.
 
 > * **PyPI (Python Package Index)** → Üçüncü parti Python paketlerinin barındırıldığı ve `pip` aracının paketleri indirmek için başvurduğu merkezi paket deposu.
@@ -40,3 +38,4 @@ Python'da library'ler ile çalışırken cevaplamamız gereken 5 temel soru ve k
 > * **VCS (Version Control System)** → Kendi geliştirdiğimiz veya ekip içinde paylaşılan library'lerin kod geçmişini ve sürümlerini yönetmek için kullanılan Git (GitHub, GitLab vb.) gibi sistemler.
 
 ---
+
