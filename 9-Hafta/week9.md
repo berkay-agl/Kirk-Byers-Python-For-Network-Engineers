@@ -34,7 +34,7 @@ Python'da library'ler ile çalışırken cevaplamamız gereken 5 temel soru ve k
 * **Bizim veya Ekibimizin Geliştirdiği Library'ler:** Kendi yazdığımız ya da takım arkadaşlarımızın oluşturduğu özel library'lerdir. Bu tür library'ler genellikle **Git** (GitHub / GitLab) veya benzeri bir **VCS - Version Control System** üzerinde yönetilir ve saklanır.
 
 > * **PyPI (Python Package Index)** → Üçüncü parti Python paketlerinin barındırıldığı ve `pip` aracının paketleri indirmek için başvurduğu merkezi paket deposu.
-> * **`sys.path` ve `$PYTHONPATH**` → Python interpreter'in `import` edilen library'leri hangi dizinlerde arayacağını belirleyen path listesi ve environment değişkeni.
+> * **`sys.path` ve `$PYTHONPATH`** → Python interpreter'in `import` edilen library'leri hangi dizinlerde arayacağını belirleyen path listesi ve environment değişkeni.
 > * **VCS (Version Control System)** → Kendi geliştirdiğimiz veya ekip içinde paylaşılan library'lerin kod geçmişini ve sürümlerini yönetmek için kullanılan Git (GitHub, GitLab vb.) gibi sistemler.
 
 ---
