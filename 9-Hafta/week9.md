@@ -39,3 +39,20 @@ Python'da library'ler ile çalışırken cevaplamamız gereken 5 temel soru ve k
 
 ---
 
+### 2.2 PyPI (`pypi.org`) Üzerinden Library İnceleme ve Seçim Kriterleri
+
+**PyPI (Python Package Index)** (`pypi.org`), Python topluluğu tarafından geliştirilen paketlerin paylaşıldığı resmi yazılım deposudur.
+Arama çubuğu üzerinden (örneğin `netmiko` araması yapılarak) ilgili library'ye ait proje sayfasına ulaşıldığında, bir paket projede kullanılmadan önce kritik teknik ve hukuki detaylar incelenebilir:
+
+* **Kurulum Komutu ve Genel Tanım:** Sayfanın en üstünde paketin güncel kurulum komutu (`pip install netmiko==4.8.0`) ve library'nin temel amacını açıklayan proje açıklaması (*"Multi-vendor library to simplify CLI connections to network devices"*) yer alır.
+
+* **Sürüm Geçmişi (`Release history`) ve Aktivite Durumu:** Menüdeki **Release history** sekmesine tıklandığında library'nin yayınlanmış tüm sürümleri (örneğin en güncel `4.8.0` sürümü ile birlikte `4.7.0`, `4.6.0`, `4.5.0`, `4.4.0` gibi geçmiş sürümler) ve bu sürümlerin yayınlanma tarihleri (örneğin `4.8.0` için *Sep 21, 2026*) görüntülenir. Bu bölüm, library'nin aktif olarak geliştirilip geliştirilmediğini ve güncel tutulup tutulmadığını anlamak için incelenir.
+  
+* **İndirilebilir Dosyalar (`Release files`) ve Proje Bağlantıları:** **Release files** sekmesinden source dağıtım (`netmiko-4.8.0.tar.gz`) ve compiled (`netmiko-4.8.0-py3-none-any.whl`) paket dosyalarına erişilebilirken, *Project links* altından kaynak kodunun bulunduğu **Repository** (GitHub) bağlantısına gidilebilir. Ayrıca sayfadaki rozetler ve GitHub istatistikleri üzerinden topluluk katkısı ve proje sağlığı değerlendirilebilir.
+  
+* **Lisans Kontrolü ve Requirements (`License` / `Requires`):** Paketin hangi açık kaynak lisansı altında dağıtıldığı (`License: MIT`), geliştiricisi (*Author: Kirk Byers / Maintainer: ktbyers*) ve hangi Python sürümleriyle uyumlu olduğu (`Requires: Python <4.0, >=3.10`) yer alır. Kullanacağımız library'nin projemiz için uygun bir open-source lisansa sahip olup olmadığı ve Python sürüm gereksinimleri bu alandan doğrulanır.
+
+> * **Release history** → Bir library'nin PyPI üzerindeki tüm sürüm numaralarını ve yayın tarihlerini gösteren, projenin güncelliğini ve bakım sıklığını doğrulamaya yarayan kayıt sekmesi.
+> * **License & Requires** → PyPI proje sayfasında paketin açık kaynak lisans türünü (örneğin `MIT`), geliştiricisini ve desteklediği Python sürüm aralığını (`>=3.10, <4.0`) gösteren teknik bilgi alanı.
+
+---
