@@ -30,12 +30,14 @@ Python'da library'ler ile çalışırken cevaplamamız gereken 5 temel soru ve k
 İhtiyacımız olan library'lere ulaşabileceğimiz üç temel kaynak bulunur:
 
 * **Python Built-in Library'ler:** Python kurulumuyla birlikte standart olarak gelen library'lerdir. Tam listesine resmi dokümantasyondaki [https://docs.python.org/3/library/index.html](https://docs.python.org/3/library/index.html) adresinden ulaşılabilir. Örnekler: `re`, `getpass`.
+
 * **PyPI (Python Package Index) Üzerinden Kurulan Library'ler:** Üçüncü parti paketlerin barındırıldığı merkezi depo olan **PyPI** üzerinden `pip install` komutu ile indirilen library'lerdir. `pip install` çalıştırıldığında PyPI ile iletişime geçilir, ilgili library indirilir, kurulur ve o library'nin ihtiyaç duyduğu tüm **dependencies**'ı da otomatik olarak kurulur. Örnekler: `rich`, `pdbr`.
+
 * **Bizim veya Ekibimizin Geliştirdiği Library'ler:** Kendi yazdığımız ya da takım arkadaşlarımızın oluşturduğu özel library'lerdir. Bu tür library'ler genellikle **Git** (GitHub / GitLab) veya benzeri bir **VCS - Version Control System** üzerinde yönetilir ve saklanır.
 
 > * **PyPI (Python Package Index)** → Üçüncü parti Python paketlerinin barındırıldığı ve `pip` aracının paketleri indirmek için başvurduğu merkezi paket deposu.
-> * **`sys.path` ve `$PYTHONPATH`** → Python interpreter'in `import` edilen library'leri hangi path'lerde arayacağını belirleyen path listesi ve environment değişkeni.
-> * **VCS (Version Control System)** → Kendi geliştirdiğimiz veya ekip içinde paylaşılan library'lerin kod geçmişini ve sürümlerini yönetmek için kullanılan Git (GitHub, GitLab vb.) gibi sistemler.
+> * **`sys.path` ve `$PYTHONPATH**` → Python interpreter'in `import` edilen library'leri hangi path'lerde arayacağını belirleyen path listesi ve environment değişkeni.
+> * **VCS (Version Control System)** → Kendi geliştirdiğimiz veya ekip içinde paylaşılan library'lerin kod geçmişini ve sürümlerini yönetmek için kullanılan Git (GitHub, GitLab vb.) gibi sistemler. 
 
 ---
 
@@ -47,9 +49,9 @@ Arama çubuğu üzerinden (örneğin `netmiko` araması yapılarak) ilgili libra
 * **Kurulum Komutu ve Genel Tanım:** Sayfanın en üstünde paketin güncel kurulum komutu (`pip install netmiko==4.8.0`) ve library'nin temel amacını açıklayan proje açıklaması (*"Multi-vendor library to simplify CLI connections to network devices"*) yer alır.
 
 * **Sürüm Geçmişi (`Release history`) ve Aktivite Durumu:** Menüdeki **Release history** sekmesine tıklandığında library'nin yayınlanmış tüm sürümleri (örneğin en güncel `4.8.0` sürümü ile birlikte `4.7.0`, `4.6.0`, `4.5.0`, `4.4.0` gibi geçmiş sürümler) ve bu sürümlerin yayınlanma tarihleri (örneğin `4.8.0` için *Sep 21, 2026*) görüntülenir. Bu bölüm, library'nin aktif olarak geliştirilip geliştirilmediğini ve güncel tutulup tutulmadığını anlamak için incelenir.
-  
+
 * **İndirilebilir Dosyalar (`Release files`) ve Proje Bağlantıları:** **Release files** sekmesinden source dağıtım (`netmiko-4.8.0.tar.gz`) ve compiled (`netmiko-4.8.0-py3-none-any.whl`) paket dosyalarına erişilebilirken, *Project links* altından kaynak kodunun bulunduğu **Repository** (GitHub) bağlantısına gidilebilir. Ayrıca sayfadaki rozetler ve GitHub istatistikleri üzerinden topluluk katkısı ve proje sağlığı değerlendirilebilir.
-  
+
 * **Lisans Kontrolü ve Requirements (`License` / `Requires`):** Paketin hangi açık kaynak lisansı altında dağıtıldığı (`License: MIT`), geliştiricisi (*Author: Kirk Byers / Maintainer: ktbyers*) ve hangi Python sürümleriyle uyumlu olduğu (`Requires: Python <4.0, >=3.10`) yer alır. Kullanacağımız library'nin projemiz için uygun bir open-source lisansa sahip olup olmadığı ve Python sürüm gereksinimleri bu alandan doğrulanır.
 
 > * **Release history** → Bir library'nin PyPI üzerindeki tüm sürüm numaralarını ve yayın tarihlerini gösteren, projenin güncelliğini ve bakım sıklığını doğrulamaya yarayan kayıt sekmesi.
@@ -117,7 +119,7 @@ from types import MappingProxyType, DynamicClassAttribute
 
 * **Circular Imports Yönetimi:** İki modülün birbirini karşılıklı olarak import etmesi durumunda - buna **circular imports** deniliyor - sonsuz döngüye girmemek için Python'ın dahili çözümleme mekanizmaları mevcuttur.
 
-### 3.3 `import re` Sürecinin Temel Çıkarımları 
+### 3.3 `import re` Sürecinin Temel Çıkarımları
 
 1. `import re` komutu Python'ın `re` library'sini bulmasını ve içeriğini en üstten en alta kadar satır satır yüklemesini tetikler.
 2. Bu sürecin bir parçası olarak `re` library'sinin ihtiyaç duyduğu tüm alt library'ler ve onların da dependency'leri recursive olarak yüklenir.
@@ -126,7 +128,7 @@ from types import MappingProxyType, DynamicClassAttribute
 > * `.__file__` → Import edilen bir modülün veya paketin disk üzerinde hangi `.py` (veya `__init__.py`) dosyasından yüklendiğini gösteren özel attribute.
 > * **recursive import resolution** → Import edilen bir dosyanın içindeki tüm alt `import` ifadelerinin ve onların dependency'lerinin derinlemesine takip edilerek sırayla belleğe yüklenmesi süreci.
 > * **circular imports** → İki veya daha fazla modülün birbirini doğrudan ya da dolaylı olarak karşılıklı import etmesi durumu.
- 
+
 ---
 
 ### 3.4 Library Import Yöntemleri ve Namespace Yönetimi
@@ -202,7 +204,7 @@ In [13]: from re import *
 Kirk, bu yöntemin **neredeyse hiçbir zaman kullanılmaması** gerektiğini iki temel teknik nedene dayandırır:
 
 * **İsim Ezilmesi:** Library içerisinden kontrolsüzce gelen onlarca ismin, mevcut programımızda kendi tanımladığımız değişken veya fonksiyon isimlerinin üzerine yazıp onları ezme riski vardır.
-  
+
 * **Kaynak Takibinin İmkansızlaşması:** Kod içerisinde `search` gibi bir fonksiyon kullanıldığında bunun nereden import edildiğini aramak neredeyse imkansız hale gelir; dosya içinde `search` kelimesi aratıldığında import satırında yalnızca `*` görüneceği için ilgili fonksiyonun, class'ın veya constant'ın hangi library'den geldiğini bulmak son derece zorlaşır.
 
 > * **namespace** → Program içerisinde tanımlanan veya import edilen değişken, fonksiyon, class ve constant isimlerinin tutulduğu kapsam alanı.
@@ -213,7 +215,7 @@ Kirk, bu yöntemin **neredeyse hiçbir zaman kullanılmaması** gerektiğini iki
 
 ## 4. `sys.path` (Python'ın Library Arama Yolları)
 
-Python interpreter'ı kodumuzda bir `import` komutu ile karşılaştığında ilgili library'yi sistem üzerinde bulmak için belirli bir arama sırası izler. 
+Python interpreter'ı kodumuzda bir `import` komutu ile karşılaştığında ilgili library'yi sistem üzerinde bulmak için belirli bir arama sırası izler.
 Bu süreç basitleştirilmiş haliyle iki aşamadan oluşur: Python ilk olarak aranan library'nin doğrudan kendi içine gömülü yani **built-in** modüller arasında olup olmadığına bakar; eğer built-in değilse **`sys.path`** listesini kullanarak bu listedeki path'leri baştan sona sırayla tarar.
 
 ### 4.1 Built-in Library Kontrolü (`sys` ve `time`)
@@ -268,11 +270,11 @@ In [7]: print(sys.path)
 
 ### 4.3 Farklı Library Türlerinin `sys.path` Üzerinden Çözümlenmesi
 
-Python bir library'yi `sys.path` listesindeki dizinlerde sırayla arar ve bulduğu ilk konumdan yükler:
+Python bir library'yi `sys.path` listesindeki path'lerde sırayla arar ve bulduğu ilk konumdan yükler:
 
 #### 1. Standart Library Modülü (`re`)
 
-`re` import edildiğinde Python listeyi sırayla tarar ve standart library dizini (`/usr/lib/python3.13`) altında `re/__init__.py` dosyasını bularak yükler:
+`re` import edildiğinde Python listeyi sırayla tarar ve standart library path'i (`/usr/lib/python3.13`) altında `re/__init__.py` dosyasını bularak yükler:
 
 ```python
 In [8]: import re
@@ -285,11 +287,11 @@ Out[9]: '/usr/lib/python3.13/re/__init__.py'
 
 Kirk'ün kendi ortamında (Python 3.11) `import math` yapıldığında `math.__file__` çıktısı `/usr/local/lib/python3.11/lib-dynload/math.cpython-311-x86_64-linux-gnu.so` yolunu gösterir.
 
-* **`lib-dynload` ve `.so` (Shared Object) Dosyaları:** `lib-dynload` dizini, C dilinde compile edilmiş ve Python tarafından dinamik olarak yüklenen shared object (`.so`) dosyalarını barındırır. *(Not: **math** tamamen C tabanlı bir modüldür. Benim kullandığım Python 3.13 derlemesinde bu modül harici bir .so dosyası yerine doğrudan Python binary'sinin içine built-in olarak gömüldüğü için sys.path aramasına girmez ve .__file__ attribute bulunmaz.)*
+* **`lib-dynload` ve `.so` (Shared Object) Dosyaları:** `lib-dynload` path'i, C dilinde compile edilmiş ve Python tarafından dinamik olarak yüklenen shared object (`.so`) dosyalarını barındırır. *(Not: **math** tamamen C tabanlı bir modüldür. Benim kullandığım Python 3.13 derlemesinde bu modül harici bir .so dosyası yerine doğrudan Python binary'sinin içine built-in olarak gömüldüğü için sys.path aramasına girmez ve .**file** attribute bulunmaz.)*
 
 #### 3. Virtual Environment Üzerine PIP ile Kurulan Library (`rich`)
 
-`pip install` ile virtual environment içerisine kurulan üçüncü parti library'ler, `sys.path` listesinin sonundaki ilgili virtual environment'ın `site-packages` dizininden yüklenir:
+`pip install` ile virtual environment içerisine kurulan üçüncü parti library'ler, `sys.path` listesinin sonundaki ilgili virtual environment'ın `site-packages` path'inden yüklenir:
 
 ```python
 In [14]: import rich
@@ -298,13 +300,13 @@ In [15]: rich.__file__
 Out[15]: '/home/berkay/Desktop/Python-All/Python-For-Network-Engineers/Week-9/py313_venv/lib/python3.13/site-packages/rich/__init__.py'
 ```
 
-* **`site-packages` Dizini:** Virtual environment aktifken `pip install` ile kurduğumuz tüm harici paketler (`rich`, `netmiko` vb.) `<venv_path>/lib/pythonX.Y/site-packages` altına kurulur ve Python tarafından bu dizinden okunur.
+* **`site-packages` Path'i:** Virtual environment aktifken `pip install` ile kurduğumuz tüm harici paketler (`rich`, `netmiko` vb.) `<venv_path>/lib/pythonX.Y/site-packages` altına kurulur ve Python tarafından bu path'ten okunur.
 
-### 4.4 İsim Çakışması Tehlikesi: Mevcut Library'leri Ezmek (`Shadowing`)
+### 4.4 İsim Çakışması Tehlikesi: Mevcut Library'leri Ezmek 
 
-`sys.path` listesinin en başında **current working directory** yer aldığı için, çalışma dizinimizde Python'ın standart veya harici library'leriyle aynı isimde bir `.py` dosyası (`math.py`, `re.py`, `netmiko.py` vb.) oluşturmak son derece tehlikelidir.
+`sys.path` listesinin en başında **current working directory** yer aldığı için, çalışma path'imizde Python'ın standart veya harici library'leriyle aynı isimde bir `.py` dosyası (`math.py`, `re.py`, `netmiko.py` vb.) oluşturmak son derece tehlikelidir.
 
-Kirk'ün gösterdiği senaryoda çalışma dizininde `math.py` adlı bir dosya oluşturulduğunda:
+Kirk'ün gösterdiği senaryoda çalışma path'inde `math.py` adlı bir dosya oluşturulduğunda:
 
 ```text
 $ ls math.py
@@ -322,15 +324,15 @@ Hello
 
 * **Dosya İsimlendirme Kuralı:** Kendi yazdığımız Python dosyalarına veya özel library'lerimize asla standart Python modülleriyle veya kurulu üçüncü parti paketlerle (`re.py`, `math.py`, `sys.py`, `netmiko.py` vb.) aynı ismi vermemeliyiz; aksi halde programda kaynağı zor anlaşılan garip hatalar ortaya çıkar.
 
-### 4.5 `sys.path` Temel Çıkarımları 
+### 4.5 `sys.path` Temel Çıkarımları
 
-* **`sys.path` İşlevi:** Python'ın `import` edilen library'leri bulmak için sırayla taradığı dizin yolları listesidir.
+* **`sys.path` İşlevi:** Python'ın `import` edilen library'leri bulmak için sırayla taradığı path yolları listesidir.
 
-* **Kendi Library'lerimizi Konumlandırma:** Kendi yazdığımız veya ekip içinde paylaştığımız özel library'leri Python'ın bulabilmesi için onları **current working directory** altına veya **`site-packages`** dizinine yerleştirebilir; ya da `sys.path` listesini / `$PYTHONPATH` environment değişkenini düzenleyerek Python'ın arama yapacağı yeni dizinler ekleyebiliriz.
+* **Kendi Library'lerimizi Konumlandırma:** Kendi yazdığımız veya ekip içinde paylaştığımız özel library'leri Python'ın bulabilmesi için onları **current working directory** altına veya **`site-packages`** path'ine yerleştirebilir; ya da `sys.path` listesini / `$PYTHONPATH` environment değişkenini düzenleyerek Python'ın arama yapacağı yeni path'ler ekleyebiliriz.
 
-> * **`sys.path`** → Python interpreter'ının built-in olmayan modül ve paketleri ararken baştan sona sırayla kontrol ettiği dizin yollarını içeren liste.
-> * **current working directory (`''`)** → `sys.path` listesinin en başında yer alan ve Python'ın bir modülü ararken ilk olarak baktığı aktif çalışma dizini.
-> * **`site-packages`** → Virtual environment (veya sistem Python'ı) içerisinde `pip install` ile kurulan üçüncü parti library'lerin depolandığı standart dizin.
+> * **`sys.path`** → Python interpreter'ının built-in olmayan modül ve paketleri ararken baştan sona sırayla kontrol ettiği path yollarını içeren liste.
+> * **current working directory (`''`)** → `sys.path` listesinin en başında yer alan ve Python'ın bir modülü ararken ilk olarak baktığı aktif çalışma path'i.
+> * **`site-packages`** → Virtual environment (veya sistem Python'ı) içerisinde `pip install` ile kurulan üçüncü parti library'lerin depolandığı standart path.
 
 ---
 
@@ -373,7 +375,7 @@ Type "help", "copyright", "credits" or "license" for more information.
 
 ### 5.2 Farklı Bir Path'deki Özel Library'yi Import Etme
 
-`$PYTHONPATH` ile tanımlanan path içerisine yerleştirilen herhangi bir Python dosyası, o path'in içinde olmasak dahi (örneğin `Week-9` dizinindeyken `py313_venv/bin` altındaki dosyayı) doğrudan `import` edilebilir:
+`$PYTHONPATH` ile tanımlanan path içerisine yerleştirilen herhangi bir Python dosyası, o path'in içinde olmasak dahi (örneğin `Week-9` path'indeyken `py313_venv/bin` altındaki dosyayı) doğrudan `import` edilebilir:
 
 ```text
 (py313_venv) berkay@berkay:~/Desktop/Python-All/Python-For-Network-Engineers/Week-9$ touch ./py313_venv/bin/lib.py
@@ -450,7 +452,7 @@ VSCode `settings.json` içerisinde hem macOS (`osx`) hem de Windows entegre term
 
 * **Ortak Ekip Library'leri İçin Kullanım:** Kendi yazdığımız veya ekibimizle paylaştığımız özel library'leri (**functions**, **classes**, **constants**) ortak bir path'de tuttuğumuzda, `$PYTHONPATH` environment variable'ına bu path'i ekleyerek tüm uygulamalarımızın bu library'lere doğrudan erişmesini sağlarız.
 
-> * **`$PYTHONPATH`** → Python interpreter'ının `sys.path` listesine runtime zamanında yeni path yolları eklemesini sağlayan işletim sistemi **environment variable**'ı. 
-> * **`export` / `set**` → Linux/macOS shell'inde (`export PYTHONPATH=...`) ve Windows Command Prompt'ta (`set PYTHONPATH=...`) environment variable tanımlamak için kullanılan komutlar.
+> * **`$PYTHONPATH`** → Python interpreter'ının `sys.path` listesine runtime zamanında yeni path yolları eklemesini sağlayan işletim sistemi **environment variable**'ı.
+> * `export` / `set**` → Linux/macOS shell'inde (`export PYTHONPATH=...`) ve Windows Command Prompt'ta (`set PYTHONPATH=...`) environment variable tanımlamak için kullanılan komutlar.
 
 ---
