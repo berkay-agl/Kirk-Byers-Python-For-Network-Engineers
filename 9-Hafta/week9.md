@@ -210,3 +210,126 @@ Kirk, bu yöntemin **neredeyse hiçbir zaman kullanılmaması** gerektiğini iki
 > * **wildcard import (`from x import *`)** → Bir modüldeki tüm isimleri prefix olmadan doğrudan mevcut namespace'e döken, isim çakışmalarına ve kaynak belirsizliğine yol açtığı için kaçınılması gereken import biçimi.
 
 ---
+
+## 4. `sys.path` (Python'ın Library Arama Yolları)
+
+Python interpreter'ı kodumuzda bir `import` komutu ile karşılaştığında ilgili library'yi sistem üzerinde bulmak için belirli bir arama sırası izler. 
+Bu süreç basitleştirilmiş haliyle iki aşamadan oluşur: Python ilk olarak aranan library'nin doğrudan kendi içine gömülü yani **built-in** modüller arasında olup olmadığına bakar; eğer built-in değilse **`sys.path`** listesini kullanarak bu listedeki dizinleri baştan sona sırayla tarar.
+
+### 4.1 Built-in Library Kontrolü (`sys` ve `time`)
+
+`sys` ve `time` gibi modüller doğrudan Python interpreter'ının kendi içerisine derlenmiş olan **built-in module** örnekleridir:
+
+```python
+In [1]: import sys
+
+In [2]: sys
+Out[2]: <module 'sys' (built-in)>
+
+In [3]: import time
+
+In [4]: time
+Out[4]: <module 'time' (built-in)>
+```
+
+* **Built-in Önceliği:** Bu modüller zaten doğrudan interpreter'ın içinde bulunduğu için Python `sys.path` üzerindeki dizinleri aramaya gerek duymadan onları doğrudan belleğe yükler.
+
+### 4.2 `sys.path` Listesi ve Standart Python REPL Kuralı
+
+`sys.path`, Python'ın built-in olmayan library'leri ararken sırayla kontrol ettiği **path**'leri tutan standart bir Python `list` yapısıdır:
+
+```python
+In [5]: from rich import print
+
+In [6]: import sys
+
+In [7]: print(sys.path)
+[
+    '/home/berkay/Desktop/Python-All/Python-For-Network-Engineers/Week-9',
+    '/usr/lib/python313.zip',
+    '/usr/lib/python3.13',
+    '/usr/lib/python3.13/lib-dynload',
+    '',
+    '/home/berkay/Desktop/Python-All/Python-For-Network-Engineers/Week-9/py313_venv/lib/python3.13/site-packages'
+]
+```
+
+* **Standart Python REPL vs IPython Farkı:** `sys.path` listesinin gerçek ve ham değerini görmek için mutlaka standart Python REPL (`>>>`) kullanılmalıdır. `IPython`, çalışma sırasında `sys.path` üzerinde kendi iç müdahalelerini yaparak listeyi değiştirdiği için gerçek değeri görmek adına uygun değildir.
+
+* **Boş String (`''`) ve Current Working Directory:** Standart Python REPL'de `sys.path` listesinin ilk elemanı boş string (`''`) olarak görünür; bu ifade **current working directory** (o an içinde bulunulan çalışma dizini) anlamına gelir ve Python'ın bir library'yi ararken ilk baktığı yer her zaman burasıdır.
+
+```
+>>> from rich import print
+>>> import sys
+>>> print(sys.path)
+['', '/usr/lib/python313.zip', '/usr/lib/python3.13', '/usr/lib/python3.13/lib-dynload', '/home/berkay/Desktop/Python-All/Python-For-Network-Engineers/Week-9/py313_venv/lib/python3.13/site-packages']
+>>> 
+```
+
+### 4.3 Farklı Library Türlerinin `sys.path` Üzerinden Çözümlenmesi
+
+Python bir library'yi `sys.path` listesindeki dizinlerde sırayla arar ve bulduğu ilk konumdan yükler:
+
+#### 1. Standart Library Modülü (`re`)
+
+`re` import edildiğinde Python listeyi sırayla tarar ve standart library dizini (`/usr/lib/python3.13`) altında `re/__init__.py` dosyasını bularak yükler:
+
+```python
+In [8]: import re
+
+In [9]: re.__file__
+Out[9]: '/usr/lib/python3.13/re/__init__.py'
+```
+
+#### 2. C Tabanlı Dinamik Library (`math` ve `lib-dynload`)
+
+Kirk'ün kendi ortamında (Python 3.11) `import math` yapıldığında `math.__file__` çıktısı `/usr/local/lib/python3.11/lib-dynload/math.cpython-311-x86_64-linux-gnu.so` yolunu gösterir.
+
+* **`lib-dynload` ve `.so` (Shared Object) Dosyaları:** `lib-dynload` dizini, C dilinde compile edilmiş ve Python tarafından dinamik olarak yüklenen shared object (`.so`) dosyalarını barındırır. *(Not: **math** tamamen C tabanlı bir modüldür. Benim kullandığım Python 3.13 derlemesinde bu modül harici bir .so dosyası yerine doğrudan Python binary'sinin içine built-in olarak gömüldüğü için sys.path aramasına girmez ve .__file__ attribute bulunmaz.)*
+
+#### 3. Virtual Environment Üzerine PIP ile Kurulan Library (`rich`)
+
+`pip install` ile virtual environment içerisine kurulan üçüncü parti library'ler, `sys.path` listesinin sonundaki ilgili virtual environment'ın `site-packages` dizininden yüklenir:
+
+```python
+In [14]: import rich
+
+In [15]: rich.__file__
+Out[15]: '/home/berkay/Desktop/Python-All/Python-For-Network-Engineers/Week-9/py313_venv/lib/python3.13/site-packages/rich/__init__.py'
+```
+
+* **`site-packages` Dizini:** Virtual environment aktifken `pip install` ile kurduğumuz tüm harici paketler (`rich`, `netmiko` vb.) `<venv_path>/lib/pythonX.Y/site-packages` altına kurulur ve Python tarafından bu dizinden okunur.
+
+### 4.4 İsim Çakışması Tehlikesi: Mevcut Library'leri Ezmek (`Shadowing`)
+
+`sys.path` listesinin en başında **current working directory** yer aldığı için, çalışma dizinimizde Python'ın standart veya harici library'leriyle aynı isimde bir `.py` dosyası (`math.py`, `re.py`, `netmiko.py` vb.) oluşturmak son derece tehlikelidir.
+
+Kirk'ün gösterdiği senaryoda çalışma dizininde `math.py` adlı bir dosya oluşturulduğunda:
+
+```text
+$ ls math.py
+math.py
+
+$ python
+Python 3.11.0 (main, Nov 17 ...
+>>> import math
+Hello
+>>> math.__file__
+'/home/ktbyers/EP/math.py'
+```
+
+* **Standart Library'nin Bozulması:** Python `sys.path` aramasına current working directory ile başladığı için, gerçek `math` library'sine ulaşamadan bizim oluşturduğumuz `math.py` dosyasını yükler ve standart `math` library'sini tamamen ezer.
+
+* **Dosya İsimlendirme Kuralı:** Kendi yazdığımız Python dosyalarına veya özel library'lerimize asla standart Python modülleriyle veya kurulu üçüncü parti paketlerle (`re.py`, `math.py`, `sys.py`, `netmiko.py` vb.) aynı ismi vermemeliyiz; aksi halde programda kaynağı zor anlaşılan garip hatalar ortaya çıkar.
+
+### 4.5 `sys.path` Temel Çıkarımları 
+
+* **`sys.path` İşlevi:** Python'ın `import` edilen library'leri bulmak için sırayla taradığı dizin yolları listesidir.
+
+* **Kendi Library'lerimizi Konumlandırma:** Kendi yazdığımız veya ekip içinde paylaştığımız özel library'leri Python'ın bulabilmesi için onları **current working directory** altına veya **`site-packages`** dizinine yerleştirebilir; ya da `sys.path` listesini / `$PYTHONPATH` environment değişkenini düzenleyerek Python'ın arama yapacağı yeni dizinler ekleyebiliriz.
+
+> * **`sys.path`** → Python interpreter'ının built-in olmayan modül ve paketleri ararken baştan sona sırayla kontrol ettiği dizin yollarını içeren liste.
+> * **current working directory (`''`)** → `sys.path` listesinin en başında yer alan ve Python'ın bir modülü ararken ilk olarak baktığı aktif çalışma dizini.
+> * **`site-packages`** → Virtual environment (veya sistem Python'ı) içerisinde `pip install` ile kurulan üçüncü parti library'lerin depolandığı standart dizin.
+
+---
