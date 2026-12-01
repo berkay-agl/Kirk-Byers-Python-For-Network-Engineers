@@ -36,7 +36,7 @@ Python'da library'ler ile çalışırken cevaplamamız gereken 5 temel soru ve k
 * **Bizim veya Ekibimizin Geliştirdiği Library'ler:** Kendi yazdığımız ya da takım arkadaşlarımızın oluşturduğu özel library'lerdir. Bu tür library'ler genellikle **Git** (GitHub / GitLab) veya benzeri bir **VCS - Version Control System** üzerinde yönetilir ve saklanır.
 
 > * **PyPI (Python Package Index)** → Üçüncü parti Python paketlerinin barındırıldığı ve `pip` aracının paketleri indirmek için başvurduğu merkezi paket deposu.
-> * **`sys.path` ve `$PYTHONPATH**` → Python interpreter'in `import` edilen library'leri hangi path'lerde arayacağını belirleyen path listesi ve environment değişkeni.
+> * **`sys.path` ve `$PYTHONPATH`** → Python interpreter'in `import` edilen library'leri hangi path'lerde arayacağını belirleyen path listesi ve environment değişkeni.
 > * **VCS (Version Control System)** → Kendi geliştirdiğimiz veya ekip içinde paylaşılan library'lerin kod geçmişini ve sürümlerini yönetmek için kullanılan Git (GitHub, GitLab vb.) gibi sistemler. 
 
 ---
@@ -453,6 +453,6 @@ VSCode `settings.json` içerisinde hem macOS (`osx`) hem de Windows entegre term
 * **Ortak Ekip Library'leri İçin Kullanım:** Kendi yazdığımız veya ekibimizle paylaştığımız özel library'leri (**functions**, **classes**, **constants**) ortak bir path'de tuttuğumuzda, `$PYTHONPATH` environment variable'ına bu path'i ekleyerek tüm uygulamalarımızın bu library'lere doğrudan erişmesini sağlarız.
 
 > * **`$PYTHONPATH`** → Python interpreter'ının `sys.path` listesine runtime zamanında yeni path yolları eklemesini sağlayan işletim sistemi **environment variable**'ı.
-> * `export` / `set**` → Linux/macOS shell'inde (`export PYTHONPATH=...`) ve Windows Command Prompt'ta (`set PYTHONPATH=...`) environment variable tanımlamak için kullanılan komutlar.
+> * **`export` / `set`** → Linux/macOS shell'inde (`export PYTHONPATH=...`) ve Windows Command Prompt'ta (`set PYTHONPATH=...`) environment variable tanımlamak için kullanılan komutlar.
 
 ---
