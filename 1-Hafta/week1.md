@@ -968,7 +968,7 @@ Out[9]: '192---168---1---1'
 
 * **rstrip():** Yalnızca string'in sağ tarafında (sonunda) bulunan boşluk ve karakterleri temizler.
 
-Bu Kirk'den alıntı:
+Bu Kirk'ten alıntı:
 
 ```python
 In [9]: sentence = "  On occassion we will have leading and trailing whitespace.   \n\n"
