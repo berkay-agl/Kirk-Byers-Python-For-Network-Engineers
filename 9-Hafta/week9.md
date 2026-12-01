@@ -34,7 +34,7 @@ Python'da library'ler ile çalışırken cevaplamamız gereken 5 temel soru ve k
 * **Bizim veya Ekibimizin Geliştirdiği Library'ler:** Kendi yazdığımız ya da takım arkadaşlarımızın oluşturduğu özel library'lerdir. Bu tür library'ler genellikle **Git** (GitHub / GitLab) veya benzeri bir **VCS - Version Control System** üzerinde yönetilir ve saklanır.
 
 > * **PyPI (Python Package Index)** → Üçüncü parti Python paketlerinin barındırıldığı ve `pip` aracının paketleri indirmek için başvurduğu merkezi paket deposu.
-> * **`sys.path` ve `$PYTHONPATH`** → Python interpreter'in `import` edilen library'leri hangi dizinlerde arayacağını belirleyen path listesi ve environment değişkeni.
+> * **`sys.path` ve `$PYTHONPATH`** → Python interpreter'in `import` edilen library'leri hangi path'lerde arayacağını belirleyen path listesi ve environment değişkeni.
 > * **VCS (Version Control System)** → Kendi geliştirdiğimiz veya ekip içinde paylaşılan library'lerin kod geçmişini ve sürümlerini yönetmek için kullanılan Git (GitHub, GitLab vb.) gibi sistemler.
 
 ---
@@ -69,7 +69,7 @@ import re
 
 `import re` ifadesi çalıştırıldığında Python interpreter'ı adım adım şu süreci izler:
 
-1. **Library'yi Arama ve Bulma:** Python öncelikle `re` library'sinin built-in olarak doğrudan kendi içine gömülü olup olmadığına bakar; değilse **`sys.path`** adı verilen path listesini kullanarak ilgili dizinleri tarar ve library dosyasını bulur.
+1. **Library'yi Arama ve Bulma:** Python öncelikle `re` library'sinin built-in olarak doğrudan kendi içine gömülü olup olmadığına bakar; değilse **`sys.path`** adı verilen path listesini kullanarak ilgili path'leri tarar ve library dosyasını bulur.
 
 2. **Dosya Konumunu Doğrulama (`__file__`):** Bulunan library'nin disk üzerindeki tam yolu `.__file__` attribute'ü üzerinden görüntülenebilir. Örneğin Kirk kendi ortamında Python 3.11 altında `/usr/local/lib/python3.11/re/__init__.py` yolunda yer alırken, kendi sistemimizde Python 3.13 altında `/usr/lib/python3.13/re/__init__.py` konumunda yer alır.
 
@@ -214,7 +214,7 @@ Kirk, bu yöntemin **neredeyse hiçbir zaman kullanılmaması** gerektiğini iki
 ## 4. `sys.path` (Python'ın Library Arama Yolları)
 
 Python interpreter'ı kodumuzda bir `import` komutu ile karşılaştığında ilgili library'yi sistem üzerinde bulmak için belirli bir arama sırası izler. 
-Bu süreç basitleştirilmiş haliyle iki aşamadan oluşur: Python ilk olarak aranan library'nin doğrudan kendi içine gömülü yani **built-in** modüller arasında olup olmadığına bakar; eğer built-in değilse **`sys.path`** listesini kullanarak bu listedeki dizinleri baştan sona sırayla tarar.
+Bu süreç basitleştirilmiş haliyle iki aşamadan oluşur: Python ilk olarak aranan library'nin doğrudan kendi içine gömülü yani **built-in** modüller arasında olup olmadığına bakar; eğer built-in değilse **`sys.path`** listesini kullanarak bu listedeki path'leri baştan sona sırayla tarar.
 
 ### 4.1 Built-in Library Kontrolü (`sys` ve `time`)
 
@@ -232,7 +232,7 @@ In [4]: time
 Out[4]: <module 'time' (built-in)>
 ```
 
-* **Built-in Önceliği:** Bu modüller zaten doğrudan interpreter'ın içinde bulunduğu için Python `sys.path` üzerindeki dizinleri aramaya gerek duymadan onları doğrudan belleğe yükler.
+* **Built-in Önceliği:** Bu modüller zaten doğrudan interpreter'ın içinde bulunduğu için Python `sys.path` üzerindeki path'leri aramaya gerek duymadan onları doğrudan belleğe yükler.
 
 ### 4.2 `sys.path` Listesi ve Standart Python REPL Kuralı
 
@@ -256,7 +256,7 @@ In [7]: print(sys.path)
 
 * **Standart Python REPL vs IPython Farkı:** `sys.path` listesinin gerçek ve ham değerini görmek için mutlaka standart Python REPL (`>>>`) kullanılmalıdır. `IPython`, çalışma sırasında `sys.path` üzerinde kendi iç müdahalelerini yaparak listeyi değiştirdiği için gerçek değeri görmek adına uygun değildir.
 
-* **Boş String (`''`) ve Current Working Directory:** Standart Python REPL'de `sys.path` listesinin ilk elemanı boş string (`''`) olarak görünür; bu ifade **current working directory** (o an içinde bulunulan çalışma dizini) anlamına gelir ve Python'ın bir library'yi ararken ilk baktığı yer her zaman burasıdır.
+* **Boş String (`''`) ve Current Working Directory:** Standart Python REPL'de `sys.path` listesinin ilk elemanı boş string (`''`) olarak görünür; bu ifade **current working directory** (o an içinde bulunulan çalışma path'i) anlamına gelir ve Python'ın bir library'yi ararken ilk baktığı yer her zaman burasıdır.
 
 ```
 >>> from rich import print
@@ -331,5 +331,126 @@ Hello
 > * **`sys.path`** → Python interpreter'ının built-in olmayan modül ve paketleri ararken baştan sona sırayla kontrol ettiği dizin yollarını içeren liste.
 > * **current working directory (`''`)** → `sys.path` listesinin en başında yer alan ve Python'ın bir modülü ararken ilk olarak baktığı aktif çalışma dizini.
 > * **`site-packages`** → Virtual environment (veya sistem Python'ı) içerisinde `pip install` ile kurulan üçüncü parti library'lerin depolandığı standart dizin.
+
+---
+
+## 5. `$PYTHONPATH` (Environment Değişkeni ile Arama Yolu Yönetimi)
+
+**`$PYTHONPATH`**, Python'ın `sys.path` listesini doğrudan değiştirmemize ve Python interpreter'ının library ararken kontrol edeceği yeni **path**'leri environment düzeyinde tanımlamamıza olanak tanıyan bir **environment variable**'dır.
+
+### 5.1 Linux ve macOS Üzerinde `$PYTHONPATH` Tanımlama
+
+Linux veya macOS sistemlerde `export` komutu (tamamı büyük harfle `PYTHONPATH`) kullanılarak `sys.path` listesine yeni bir path eklenebilir; birden fazla path eklenecekse aralarına iki nokta üst üste (`:`) konularak tanımlama yapılabilir. Bu tanımın her oturumda kalıcı olması için ilgili `export` satırı shell config dosyasına (`.bashrc`, `.zshrc` vb.) eklenebilir.
+
+Kendi ortamımızda `PYTHONPATH` tanımlama ve doğrulama adımları:
+
+```text
+(py313_venv) berkay@berkay:~/Desktop/Python-All/Python-For-Network-Engineers/Week-9$ export PYTHONPATH=/home/berkay/Desktop/Python-All/Python-For-Network-Engineers/Week-9/py313_venv/bin
+(py313_venv) berkay@berkay:~/Desktop/Python-All/Python-For-Network-Engineers/Week-9$ env | grep PYTHONPATH
+PYTHONPATH=/home/berkay/Desktop/Python-All/Python-For-Network-Engineers/Week-9/py313_venv/bin
+```
+
+`PYTHONPATH` tanımlandıktan sonra standart Python REPL (`python`) içerisinden `sys.path` kontrolü:
+
+```text
+(py313_venv) berkay@berkay:~/Desktop/Python-All/Python-For-Network-Engineers/Week-9$ python
+Python 3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> from rich import print
+>>> import sys
+>>> print(sys.path)
+[
+    '',
+    '/home/berkay/Desktop/Python-All/Python-For-Network-Engineers/Week-9/py313_venv/bin',
+    '/usr/lib/python313.zip',
+    '/usr/lib/python3.13',
+    '/usr/lib/python3.13/lib-dynload',
+    '/home/berkay/Desktop/Python-All/Python-For-Network-Engineers/Week-9/py313_venv/lib/python3.13/site-packages'
+]
+```
+
+* **Arama Sırasındaki Yeri:** `$PYTHONPATH` ile eklenen path, `sys.path` listesinde **current working directory (`''`)** elemanının hemen ardından (ikinci sıraya) yerleşir.
+
+### 5.2 Farklı Bir Path'deki Özel Library'yi Import Etme
+
+`$PYTHONPATH` ile tanımlanan path içerisine yerleştirilen herhangi bir Python dosyası, o path'in içinde olmasak dahi (örneğin `Week-9` dizinindeyken `py313_venv/bin` altındaki dosyayı) doğrudan `import` edilebilir:
+
+```text
+(py313_venv) berkay@berkay:~/Desktop/Python-All/Python-For-Network-Engineers/Week-9$ touch ./py313_venv/bin/lib.py
+(py313_venv) berkay@berkay:~/Desktop/Python-All/Python-For-Network-Engineers/Week-9$ ls ./py313_venv/bin
+activate  activate.csh  activate.fish  Activate.ps1  ipython  ipython3  **lib.py**  markdown-it  pip  pip3  pip3.13  __pycache__  pygmentize  python  python3  python3.13
+(py313_venv) berkay@berkay:~/Desktop/Python-All/Python-For-Network-Engineers/Week-9$ python
+Python 3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import lib
+>>> lib.__file__
+'/home/berkay/Desktop/Python-All/Python-For-Network-Engineers/Week-9/py313_venv/bin/lib.py'
+```
+
+* **Çalışma Path'i Bağımsızlığı:** `lib.py` dosyası current working directory içerisinde olmamasına rağmen Python `sys.path` üzerindeki ikinci sıraya eklenen `$PYTHONPATH` yolunu tarayarak modülü bulur ve yükler. (Kirk kendi ortamında `~/learning_python/bin/my_lib.py` dosyasını oluşturup `import my_lib` ile aynı davranışı gösterir.)
+
+### 5.3 Windows Ortamında `sys.path` ve `PYTHONPATH`
+
+Windows sistemlerde de `sys.path` aynı mantıkla çalışır (`py` komutu ile standart Python REPL başlatılarak kontrol edilebilir):
+
+```text
+(py311_venv) C:\Users\Administrator\VENV\py311_venv\Scripts>py
+Python 3.11.0 (main, Oct 24 2022, 18:26:48) [MSC v.1933 64 bit (AMD64)] on win32
+Type "help", "copyright", "credits" or "license" for more information.
+>>> from rich import print
+>>> import sys
+>>> print(sys.path)
+[
+    '',
+    'C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python311\\python311.zip',
+    'C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python311\\DLLs',
+    'C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python311\\Lib',
+    'C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python311',
+    'C:\\Users\\Administrator\\VENV\\py311_venv',
+    'C:\\Users\\Administrator\\VENV\\py311_venv\\Lib\\site-packages'
+]
+```
+
+Windows Command Prompt (`cmd`) üzerinden `set` komutu kullanılarak `PYTHONPATH` environment variable'ı tanımlanabilir (alternatif olarak Windows GUI environment değişkenleri arayüzü veya IDE ayarları da kullanılabilir):
+
+```text
+set PYTHONPATH=C:\Users\Administrator\bin
+```
+
+Tanımlama sonrası `print(sys.path)` çıktısında `C:\\Users\\Administrator\\bin` path'inin `''` elemanının hemen altına eklendiği görülür:
+
+```text
+>>> print(sys.path)
+[
+    '',
+    'C:\\Users\\Administrator\\bin',
+    'C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python311\\python311.zip',
+    'C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python311\\DLLs',
+    'C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python311\\Lib',
+    'C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python311',
+    'C:\\Users\\Administrator\\VENV\\py311_venv',
+    'C:\\Users\\Administrator\\VENV\\py311_venv\\Lib\\site-packages'
+]
+```
+
+### 5.4 IDE Üzerinden `PYTHONPATH` Yapılandırması (VSCode / PyCharm)
+
+Windows veya macOS üzerinde geliştirme yaparken genellikle **VSCode** veya **PyCharm** gibi bir IDE kullanılır ve bu IDE'lerin config ayarları üzerinden de `PYTHONPATH` environment variable'ı tanımlanabilir.
+
+VSCode `settings.json` içerisinde hem macOS (`osx`) hem de Windows entegre terminalleri için çalışma alanının altındaki `src` path'ini `PYTHONPATH` olarak ayarlama örneği:
+
+```json
+"terminal.integrated.env.osx": {
+    "PYTHONPATH": "${workspaceFolder}/src"
+},
+"terminal.integrated.env.windows": {
+    "PYTHONPATH": "${workspaceFolder}/src"
+}
+```
+
+* **Ortak Ekip Library'leri İçin Kullanım:** Kendi yazdığımız veya ekibimizle paylaştığımız özel library'leri (**functions**, **classes**, **constants**) ortak bir path'de tuttuğumuzda, `$PYTHONPATH` environment variable'ına bu path'i ekleyerek tüm uygulamalarımızın bu library'lere doğrudan erişmesini sağlarız.
+
+> * **`$PYTHONPATH`** → Python interpreter'ının `sys.path` listesine runtime zamanında yeni path yolları eklemesini sağlayan işletim sistemi **environment variable**'ı. 
+> * **`export` / `set**` → Linux/macOS shell'inde (`export PYTHONPATH=...`) ve Windows Command Prompt'ta (`set PYTHONPATH=...`) environment variable tanımlamak için kullanılan komutlar.
 
 ---
