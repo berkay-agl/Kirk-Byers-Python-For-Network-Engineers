@@ -860,7 +860,7 @@ SyntaxError: unterminated string literal (detected at line 1)
 
 ### 11.3 Multi-line Strings 
 
-Birden fazla satıra yayılan stringler oluşturmak için **üç tırnak** kullanılır.
+Birden fazla satıra yayılan string'ler oluşturmak için **üç tırnak** kullanılır.
 
 Burada da kural aynıdır: üç çift tırnak (`"""`) ile başlandıysa üç çift tırnakla, üç tek tırnak (`'''`) ile başlandıysa üç tek tırnakla kapatılmalıdır.
 
@@ -1384,9 +1384,9 @@ ikinci satır output
 
 ---
 
-### 16.4 Stringler Dizidir
+### 16.4 String'ler Dizidir
 
-Python'da stringler doğası gereği birer **sequence** yani dizi yapısındadır.
+Python'da string'ler doğası gereği birer **sequence** yani dizi yapısındadır.
 
 Sequence olmasının getirdiği temel karakteristikler şunlardır:
 
