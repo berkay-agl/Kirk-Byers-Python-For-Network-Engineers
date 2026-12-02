@@ -488,7 +488,7 @@ Python 3.13.5
 Virtual environment oluşturmak için öncelikle hangi Python sürümünü kullanmak istiyorsak o Python binary'sini seçer ve Python'ın standart library'sinde yer alan **`venv`** modülünü `-m venv` parametresiyle çalıştırırız.
 
 * **Linux / macOS Syntax'ı:** `python3.11 -m venv test_venv` (veya sistemdeki hedef Python sürümüyle `python3 -m venv py313_venv`)
-* **Windows Syntax'ı::** `py -m venv test_venv`
+* **Windows Syntax'ı:** `py -m venv test_venv`
 
 Bu komut çalıştırıldığında içinde bulunduğumuz path altında belirtilen isimde izole bir virtual environment klasörü oluşturulur.
 
@@ -582,5 +582,5 @@ python3.11-config   python3.7m-x86_64-config
 
 > * **system Python** → İşletim sisteminin kendi araçları ve arka plan script'leri için kullandığı, üçüncü parti paket kurulumlarıyla müdahale edilmemesi gereken varsayılan Python kurulumu.
 > * **`python3 -m venv <isim>`** → Hedeflenen Python sürümünün yerleşik `venv` modülünü çalıştırarak izole bir virtual environment oluşturan komut.
-> * **`activate` / `deactivate**` → Oluşturulan virtual environment'ı aktif hale getiren (`source .../bin/activate` veya `...\Scripts\activate`) ve çıkış yaparak sistem Python'ına döndüren (`deactivate`) komutlar.
+> * **`activate` / `deactivate`** → Oluşturulan virtual environment'ı aktif hale getiren (`source .../bin/activate` veya `...\Scripts\activate`) ve çıkış yaparak sistem Python'ına döndüren (`deactivate`) komutlar.
 > * **`pyenv`** → Aynı sistem üzerinde birden fazla Python sürümünü kolayca kurmaya ve yönetmeye yarayan sürüm yönetim aracı.
