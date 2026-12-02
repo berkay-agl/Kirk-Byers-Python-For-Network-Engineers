@@ -51,7 +51,7 @@ Kurs 10 haftalık bir süreci kapsıyor. Tamamlanan haftaların üzerine tıklay
   - Object-Oriented Programming'e (OOP) giriş, `__init__` method'u, Attributes ve Methods.
 - [X] [**Hafta 8:  Bölüm 2 Classes and Objects**](/8-Hafta/)
   - Data Class'lar, Inheritance ve Composition.
-- [ ] [**Hafta 9: Libraries, Virtual Environments ve pip**](/9-Hafta/)
+- [x] [**Hafta 9: Libraries, Virtual Environments ve pip**](/9-Hafta/)
   - `sys.path`, paket yönetimi (`pip`) ve izole Python environments yaratma.
 - [ ] **Hafta 10: Modules and Packages**
   - `__name__` variable'ı, `main()` fonksiyonu ve kendi Python paketlerimizi oluşturma.
