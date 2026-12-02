@@ -456,3 +456,131 @@ VSCode `settings.json` içerisinde hem macOS (`osx`) hem de Windows entegre term
 > * **`export` / `set`** → Linux/macOS shell'inde (`export PYTHONPATH=...`) ve Windows Command Prompt'ta (`set PYTHONPATH=...`) environment variable tanımlamak için kullanılan komutlar.
 
 ---
+
+## 6. Virtual Environments 
+
+Python ile çalışırken belirli bir Python sürümü ve bu sürüme kurulu library setinden oluşan bir **environment** içerisinde hareket ederiz. 
+Birden fazla proje veya uygulamayı tek bir global Python kurulumu üzerinde yürütmek yerine her uygulama, library veya test süreci için izole **virtual environment**'lar oluşturmak temel best practice'tir.
+
+### 6.1 Neden Virtual Environment Kullanmalıyız?
+
+Sistem üzerinde varsayılan olarak gelen Python kurulumunu yani **system Python**'ı doğrudan projelerimiz için kullanmamamızın dört temel teknik nedeni vardır:
+
+* **Eski ve Desteği Bitmiş Sürümler:** Örneğin Kirk'ün bağlandığı AWS Linux 2 sunucusunda varsayılan `python` komutu `/usr/bin/python` altında çok eski olan **Python 2.7.18** sürümünü, `python3` komutu ise `/usr/bin/python3` altında desteği sona ermiş **Python 3.7.16** sürümünü işaret etmektedir.
+
+* **İşletim Sistemini Bozma Riski:** Sistem Python'ı doğrudan işletim sisteminin kendi arka plan script'leri ve araçları tarafından kullanılır; bu environment'a harici library kurmak veya mevcut paketleri yükseltmek işletim sisteminin kararlılığını bozabilir.
+
+* **İşletim Sistemi Güncellemelerinden Etkilenme Riski:** İşletim sistemine gelen bir güncelleme sistem Python'ı üzerindeki paketleri değiştirebilir ve bu durum bizim yazdığımız uygulamaların beklenmedik şekilde bozulmasına yol açabilir.
+
+* **Uygulamalar Arası Dependency İzolasyonu:** Sistem üzerindeki tüm uygulamalarımızın aynı tek Python environment'ını paylaşmasını istemeyiz; farklı projelerin farklı Python veya library sürümlerine ihtiyaç duyması durumunda her proje kendi izole virtual environment'ına sahip olmalıdır.
+
+Kendi sistemimizde varsayılan sistem `python3` kontrolü:
+
+```text
+berkay@berkay:~/Desktop/Python-All/Python-For-Network-Engineers/Week-9$ which python3
+/usr/bin/python3
+berkay@berkay:~/Desktop/Python-All/Python-For-Network-Engineers/Week-9$ python3 --version
+Python 3.13.5
+```
+
+### 6.2 Virtual Environment Oluşturma (`-m venv`)
+
+Virtual environment oluşturmak için öncelikle hangi Python sürümünü kullanmak istiyorsak o Python binary'sini seçer ve Python'ın standart library'sinde yer alan **`venv`** modülünü `-m venv` parametresiyle çalıştırırız.
+
+* **Linux / macOS Syntax'ı:** `python3.11 -m venv test_venv` (veya sistemdeki hedef Python sürümüyle `python3 -m venv py313_venv`)
+* **Windows Syntax'ı::** `py -m venv test_venv`
+
+Bu komut çalıştırıldığında içinde bulunduğumuz path altında belirtilen isimde izole bir virtual environment klasörü oluşturulur.
+
+### 6.3 Virtual Environment Aktivasyonu (`activate`) ve Çıkış (`deactivate`)
+
+Oluşturulan bir virtual environment'ı kullanmaya başlamak için o environment'ın `activate` script'inin çalıştırılması gerekir:
+
+#### 1. Linux ve macOS Üzerinde Aktivasyon (`source`)
+
+`source {path-to-venv}/bin/activate` komutu çalıştırılarak virtual environment aktif hale getirilir:
+
+```text
+berkay@berkay:~/Desktop/Python-All/Python-For-Network-Engineers/Week-9$ python3 -m venv py313_venv
+berkay@berkay:~/Desktop/Python-All/Python-For-Network-Engineers/Week-9$ source py313_venv/bin/activate
+(py313_venv) berkay@berkay:~/Desktop/Python-All/Python-For-Network-Engineers/Week-9$ which python3
+/home/berkay/Desktop/Python-All/Python-For-Network-Engineers/Week-9/py313_venv/bin/python3
+```
+
+* **Prompt Değişimi ve Symlink Yönlendirmesi:** Aktivasyon sonrasında shell prompt'unun başında `(py313_venv)` etiketi görünür; `which python` veya `which python3` çalıştırıldığında sistem Python'ı (`/usr/bin/python3`) yerine doğrudan oluşturduğumuz virtual environment içerisindeki `bin/python3` linkinin kullanıldığı doğrulanır. (Kirk kendi ortamında `source ~/VENV/test_venv/bin/activate` sonrası `which python` çıktısının `~/VENV/test_venv/bin/python` olduğunu gösterir.)
+
+#### 2. Windows Üzerinde Aktivasyon
+
+Windows Command Prompt (`cmd`) veya PowerShell üzerinde ilgili virtual environment path'i altındaki `Scripts\activate` komutu çalıştırılarak aktivasyon sağlanır:
+
+```text
+C:\Users\Administrator\CODE\pynet-ons-dec22>.\.venv\Scripts\activate
+(.venv) C:\Users\Administrator\CODE\pynet-ons-dec22>
+```
+
+#### 3. IDE Üzerinden Aktivasyon (VSCode)
+
+**VSCode** gibi bir IDE kullanırken Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`) üzerinden **`Python: Select Interpreter`** seçeneği seçilir ve önceden oluşturulmuş virtual environment altındaki Python yolu (`./.venv/bin/python`) işaretlenir. Bu seçim yapıldıktan sonra VSCode içerisinden açılan her yeni entegre terminal otomatik olarak `source .../bin/activate` komutunu çalıştırıp ilgili virtual environment'ı aktif eder.
+
+#### 4. Virtual Environment'tan Çıkış (`deactivate`)
+
+Hem Linux/macOS hem de Windows sistemlerde aktif virtual environment'tan çıkmak için terminalde **`deactivate`** komutunu çalıştırmak yeterlidir:
+
+```text
+(py313_venv) berkay@berkay:~/Desktop/Python-All/Python-For-Network-Engineers/Week-9$ deactivate
+```
+
+* **Sistem Python'ına Dönüş:** `deactivate` çalıştırıldığında prompt başındaki virtual environment etiketi kaybolur ve shell yeniden varsayılan sistem Python'ına yönlenir.
+
+### 6.4 Yeni Oluşturulan Virtual Environment'ın İçeriği (`pip list`)
+
+Yeni oluşturulan bir virtual environment başlangıçta tamamen **boş** bir Python environment'ıdır; içerisinde üçüncü parti hiçbir library yüklü değildir.
+
+Kendi ortamımızda yeni oluşturduğumuz `py313_venv` içerisindeki `pip list` çıktısı:
+
+```text
+(py313_venv) berkay@berkay:~/Desktop/Python-All/Python-For-Network-Engineers/Week-9$ pip list
+Package Version
+------- -------
+pip     25.1.1
+```
+
+* **Minimal Başlangıç Paketleri:** Python 3.13 ile oluşturulan temiz bir virtual environment'ta yalnızca **`pip`** paketi yer alır *(Kirk'ün Python 3.11 ortamında ise yalnızca `pip 22.3` ve low-level paketleme aracı olan `setuptools 65.5.0` yüklü olarak gelir)*. Kurmak istediğimiz tüm harici library'leri (`rich`, `netmiko` vb.) bu temiz environment içerisine sonradan kurarız.
+
+### 6.5 Farklı Python Sürümlerini Sisteme Kurma Yöntemleri
+
+Virtual environment oluştururken hedeflediğimiz Python sürümünün (`python3.10`, `python3.11`, `python3.13` vb.) öncelikle sistemde kurulu olması gerekir. İşletim sistemine göre farklı Python sürümlerini kurmak için şu yöntemler kullanılır:
+
+* **macOS ve Windows:** Doğrudan resmi [python.org](https://www.python.org) web sitesinden istenen Python sürümlerinin kurulum dosyaları indirilerek kurulabilir; Windows tarafında ek olarak **Microsoft Store (Windows Store)** üzerinden de farklı Python sürümleri tek tıkla yüklenebilir.
+
+* **Linux Paket Yöneticileri (`apt` / `yum`):** Ubuntu/Debian tabanlı sistemlerde `apt`, RHEL/CentOS/Amazon Linux tabanlı sistemlerde `yum` (veya `dnf`) paket yöneticileri kullanılarak sistem düzeyinde birden fazla Python sürümü kurulabilir; server altyapılarında bu sürümlerin önceden kurulduğu hazır bir **gold virtual machine image** oluşturmak da yaygın bir yöntemdir.
+
+* **Linux Source Code Üzerinden Compile Etme:** Python'ın kaynak kodu indirilip sistemde manuel olarak compile edilerek kurulabilir; ancak dependencies ve compile adımları nedeniyle Linux üzerinde zahmetli bir süreçtir.
+
+* **`pyenv` Aracı:** Farklı Python sürümlerini sisteme kolayca kurmak ve aralarında zahmetsizce geçiş yapmak için kullanılan popüler bir Python sürüm yönetim aracıdır.
+
+Kendi sistemimizde ve Kirk'ün server'ında kurulu Python sürümlerinin tab tamamlama (`python3` + `Tab`) ile listelenmesi:
+
+```text
+# Kendi sistemimiz:
+berkay@berkay:~/Desktop/Python-All/Python-For-Network-Engineers/Week-9$ python3
+python3            python3.13         python3.13-config  python3-config     python3-qr
+
+# Kirk'ün Linux sunucusu:
+ktbyers@pydev2 ~/VENV
+$ python3
+python3             python3.7           python3.9
+python3.10          python3.7-config    python3.9-config
+python3.10-config   python3.7m          python3-config
+python3.11          python3.7m-config
+python3.11-config   python3.7m-x86_64-config
+```
+
+### 6.6 `virtual environments` Temel Çıkarımları
+
+* **Çoklu Environment Stratejisi:** Tek bir sistem üzerinde farklı uygulamalar, farklı library sürümleri veya kod testleri için çok sayıda ayrı virtual environment oluşturup ihtiyaç duydukça aralarında geçiş yapmak standart çalışma biçimidir.
+
+> * **system Python** → İşletim sisteminin kendi araçları ve arka plan script'leri için kullandığı, üçüncü parti paket kurulumlarıyla müdahale edilmemesi gereken varsayılan Python kurulumu.
+> * **`python3 -m venv <isim>`** → Hedeflenen Python sürümünün yerleşik `venv` modülünü çalıştırarak izole bir virtual environment oluşturan komut.
+> * **`activate` / `deactivate**` → Oluşturulan virtual environment'ı aktif hale getiren (`source .../bin/activate` veya `...\Scripts\activate`) ve çıkış yaparak sistem Python'ına döndüren (`deactivate`) komutlar.
+> * **`pyenv`** → Aynı sistem üzerinde birden fazla Python sürümünü kolayca kurmaya ve yönetmeye yarayan sürüm yönetim aracı.
