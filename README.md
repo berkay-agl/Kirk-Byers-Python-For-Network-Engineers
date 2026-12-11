@@ -53,7 +53,7 @@ Kurs 10 haftalık bir süreci kapsıyor. Tamamlanan haftaların üzerine tıklay
   - Data Class'lar, Inheritance ve Composition.
 - [x] [**Hafta 9: Libraries, Virtual Environments ve pip**](/9-Hafta/)
   - `sys.path`, paket yönetimi (`pip`) ve izole Python environments yaratma.
-- [ ] **Hafta 10: Modules and Packages**
+- [ ] [**Hafta 10: Modules and Packages**](/Final-10-Hafta/)
   - `__name__` variable'ı, `main()` fonksiyonu ve kendi Python paketlerimizi oluşturma.
 
 ## Yasal Uyarı & Teşekkür
